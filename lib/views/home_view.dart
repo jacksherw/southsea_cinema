@@ -53,7 +53,7 @@ class _HomeViewState extends State<HomeView> {
     } else if (_errorMessage.isNotEmpty) {
       body = Center(
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(17),
           child: Text(
             _errorMessage,
             style: const TextStyle(color: cinemaFontWhite),
