@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:southsea_cinema/constants.dart';
+import 'package:southsea_cinema/models/basket_item.dart';
 import 'package:southsea_cinema/models/movie.dart';
+import 'package:southsea_cinema/repositories/basket_repository.dart';
+import 'package:southsea_cinema/widgets/primary_button.dart';
 
 class MovieListing extends StatefulWidget {
   const MovieListing({
@@ -15,18 +18,25 @@ class MovieListing extends StatefulWidget {
 }
 
 class _MovieListingState extends State<MovieListing> {
-  int _ticketamount = 1;
+  int _ticketAmount = 1;
   String _feedback = "";
+
+  void _addToOrder() {
+    final BasketItem item = BasketItem(
+      movie: widget.movie,
+      quantity: _ticketAmount,
+    );
+    BasketRepository.instance.addItem(item);
+    setState(() {
+      _feedback =
+          '$_ticketAmount ticket(s) added to order for ${widget.movie.title}';
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(appTitle, style: cinemaHeaderStyle),
-        backgroundColor: cinemaSurface,
-        iconTheme: const IconThemeData(color: cinemaBrand),
-        elevation: 0,
-      ),
+      appBar: AppBar(title: const Text(appTitle)),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
         child: Column(
@@ -72,10 +82,10 @@ class _MovieListingState extends State<MovieListing> {
             ),
             const SizedBox(height: 12),
             DropdownMenu<int>(
-              initialSelection: _ticketamount,
+              initialSelection: _ticketAmount,
               onSelected: (int? value) {
                 if (value != null) {
-                  setState(() => _ticketamount = value);
+                  setState(() => _ticketAmount = value);
                 }
               },
               dropdownMenuEntries: const [
@@ -87,21 +97,9 @@ class _MovieListingState extends State<MovieListing> {
               ],
             ),
             const SizedBox(height: 12),
-            ElevatedButton(
-              onPressed: () {
-                setState(() {
-                  _feedback =
-                      '$_ticketamount ticket(s) added to order for ${widget.movie.title}';
-                });
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: cinemaBrand,
-                foregroundColor: cinemaFontWhite,
-                shape: const RoundedRectangleBorder(
-                  borderRadius: BorderRadius.zero,
-                ),
-              ),
-              child: const Text('Add to order'),
+            PrimaryButton(
+              label: 'Add to order',
+              onPressed: _addToOrder,
             ),
             const SizedBox(height: 12),
             Text(

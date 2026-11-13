@@ -36,6 +36,7 @@ class NavDrawer extends StatelessWidget {
               ),
             ),
             const DrawerTile(title: 'Home', route: '/'),
+            const DrawerTile(title: 'My Basket', route: '/basket'),
           ],
         ),
       ),
@@ -54,9 +55,11 @@ class DrawerTile extends StatelessWidget {
     return ListTile(
       title: Text(title, style: const TextStyle(color: cinemaFontWhite)),
       onTap: () {
+        final String? currentRoute = ModalRoute.of(context)?.settings.name;
+        final String? target = route;
         Navigator.pop(context);
-        if (route != null) {
-          Navigator.pushNamed(context, route!);
+        if (target != null && target != currentRoute) {
+          Navigator.pushNamed(context, target);
         }
       },
     );
