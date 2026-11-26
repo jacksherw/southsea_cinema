@@ -18,7 +18,9 @@ class Movie {
     required this.ticketPrice,
     required this.imagePath,
   });
+  
   String get formattedPrice => '£${ticketPrice.toStringAsFixed(2)}';
+
   factory Movie.fromJson(Map<String, dynamic> json) {
     final String id = json['id'] as String;
     final String title = json['title'] as String;
